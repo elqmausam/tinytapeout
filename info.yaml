@@ -1,0 +1,53 @@
+# Tiny Tapeout project information
+project:
+  title:        "Tiny Streaming Attention Core"
+  author:       "Saniya Kureshi"
+  discord:      ""      # optional
+  description:  "One query attends over K/V tokens streamed from the host (d=4, int4 q/k, int8 v) with online base-2 softmax and V-skipping."
+  language:     "Verilog"
+  clock_hz:     10000000
+
+  # How many tiles your design occupies? A single tile is about 340x160 uM.
+  tiles: "2x2"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
+
+  top_module:  "tt_um_kureshi_attention"
+
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+pinout:
+  # Inputs
+  ui[0]: "DATA0"
+  ui[1]: "DATA1"
+  ui[2]: "DATA2"
+  ui[3]: "DATA3"
+  ui[4]: "DATA4"
+  ui[5]: "DATA5"
+  ui[6]: "DATA6"
+  ui[7]: "DATA7"
+
+  # Outputs
+  uo[0]: "OUT0"
+  uo[1]: "OUT1"
+  uo[2]: "OUT2"
+  uo[3]: "OUT3"
+  uo[4]: "OUT4"
+  uo[5]: "OUT5"
+  uo[6]: "OUT6"
+  uo[7]: "OUT7"
+
+  # Bidirectional pins
+  uio[0]: "STB"
+  uio[1]: "OP0"
+  uio[2]: "OP1"
+  uio[3]: "OP2"
+  uio[4]: "BUSY"
+  uio[5]: "OUT_VALID"
+  uio[6]: "ERR"
+  uio[7]: "NEED_V"
+
+# Do not change!
+yaml_version: 6
