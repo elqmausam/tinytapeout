@@ -37,3 +37,10 @@ many bytes the host avoids sending:
 
 100 generated characters: 1,696 head computations on the chip, about 11.8M clock cycles
 (about 1.2 s at 10 MHz).
+
+## On the real FPGA (LILYGO T-FPGA)
+
+With `firmware/attention_host` on the ESP32-S3 and `fpga/tfpga` loaded into the FPGA:
+
+    python3 hwtest.py --port /dev/ttyACM0              # random tests against the Python model
+    python3 run.py --backend serial --port /dev/ttyACM0 --check

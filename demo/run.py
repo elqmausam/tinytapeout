@@ -5,11 +5,13 @@
 #   python3 run.py --backend golden         # same, using the Python model of the chip
 #   python3 run.py --check                  # run both and stop if they ever differ
 #   python3 run.py --prompt "ROMEO:" --n 100 --kthr 0
+#   python3 run.py --backend serial --port /dev/ttyACM0   # attention on the real FPGA (LILYGO T-FPGA)
 import argparse, json, math, os, random, sys, time
 from chip import Board
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--backend", default="rtl", choices=["rtl", "golden"])
+ap.add_argument("--backend", default="rtl", choices=["rtl", "golden", "serial"])
+ap.add_argument("--port", default="/dev/ttyACM0", help="serial port of the T-FPGA (serial backend)")
 ap.add_argument("--check", action="store_true", help="also run the golden model and compare")
 ap.add_argument("--prompt", default="ROMEO:\n")
 ap.add_argument("--n", type=int, default=80, help="characters to generate")
@@ -53,7 +55,7 @@ def qint(x, lo, hi):
 
 
 # --- the model ---
-board = Board(args.backend)
+board = Board(args.backend, args.port)
 ref = Board("golden") if args.check else None
 kcache = [[] for _ in range(L)]         # kcache[layer][t][head] = [4 x int4]
 vcache = [[] for _ in range(L)]         # vcache[layer][t][head] = [4 x int8]

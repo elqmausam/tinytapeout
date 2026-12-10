@@ -1,0 +1,6 @@
+build.json
+pnr.json
+attention.fs
+sim/sim_build/
+sim/results.xml
+sim/__pycache__/
